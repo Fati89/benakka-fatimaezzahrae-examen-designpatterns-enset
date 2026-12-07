@@ -3,6 +3,7 @@ package benakka;
 
 import benakka.adapter.AncienCalculateur;
 import benakka.adapter.AncienCalculateurAdapter;
+import benakka.aspects.SecurityContext;
 import benakka.enums.TypeSite;
 import benakka.model.Colis;
 import benakka.model.Expedition;
@@ -17,6 +18,12 @@ import org.springframework.context.annotation.ComponentScan;
 @ComponentScan(value = {"benakka"})
 public class Main {
     static void main(String[] args) {
+
+        SecurityContext.authenticate("root","1234", new String[]{"ADMIN"});
+
+        ApplicationContext applicationContext=new AnnotationConfigApplicationContext(Main.class);
+        TarificationStrategy tarificationStrategy=applicationContext.getBean(TarificationStrategy.class);
+        tarificationStrategy.calculeTarif(5,5);
 
         Site s1 = new Site("S1", "Dépôt Agadir", TypeSite.DEPOT);
         Site s2 = new Site("S2", "Centre de tri Marrakech", TypeSite.CENTRE_TRI);

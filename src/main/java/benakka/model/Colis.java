@@ -1,5 +1,7 @@
 package benakka.model;
 
+import benakka.aspects.SecuredByAsppect;
+
 public class Colis {
     private String reference;
     private double poids;
@@ -20,4 +22,15 @@ public class Colis {
     public double getPoids() {
         return poids;
     }
+
+    @SecuredByAsppect(roles = {"AGENT"})
+    public void expider() {
+        System.out.println("Colie "+reference+" expidée");
+    }
+    @SecuredByAsppect(roles = {"AGENT"})
+    public void livrer() {
+        System.out.println("Colie "+reference+" livrée");
+    }
+
+
 }
