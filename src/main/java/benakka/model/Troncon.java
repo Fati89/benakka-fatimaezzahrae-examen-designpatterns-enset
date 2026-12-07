@@ -7,12 +7,16 @@ public class Troncon {
     private Site siteDepart;
     private Site siteArrivee;
     private double distance;
+    private TarificationStrategy tarificationStrategy = new TarifStandard();
 
     public void setTarificationStrategy(TarificationStrategy tarificationStrategy) {
         this.tarificationStrategy = tarificationStrategy;
     }
 
-    private TarificationStrategy tarificationStrategy = new TarifStandard();
+    public TarificationStrategy getTarificationStrategy() {
+        return this.tarificationStrategy;
+    }
+
 
     public Troncon(Site siteDepart, Site siteArrivee, double distance) {
         if (distance <= 0) {

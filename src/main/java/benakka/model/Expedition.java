@@ -23,6 +23,14 @@ public class Expedition {
         itineraire.add(troncon);
     }
 
+    public double estimerCout(){
+        double cout=0;
+        for(Troncon t:itineraire){
+            cout += t.getTarificationStrategy().calculeTarif(colis.getPoids(), t.getDistance());
+        }
+        return cout;
+    }
+
     public Colis getColis() {
         return colis;
     }

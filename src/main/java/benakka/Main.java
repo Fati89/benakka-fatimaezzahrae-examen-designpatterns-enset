@@ -1,6 +1,12 @@
 package benakka;
 
 
+import benakka.enums.TypeSite;
+import benakka.model.Colis;
+import benakka.model.Expedition;
+import benakka.model.Site;
+import benakka.model.Troncon;
+import benakka.strategy.TarifExpress;
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
 import org.springframework.context.annotation.ComponentScan;
@@ -9,5 +15,25 @@ import org.springframework.context.annotation.ComponentScan;
 public class Main {
     static void main(String[] args) {
 
+        Site s1 = new Site("S1", "Dépôt Agadir", TypeSite.DEPOT);
+        Site s2 = new Site("S2", "Centre de tri Marrakech", TypeSite.CENTRE_TRI);
+        Site s3 = new Site("S3", "Point relais Casablanca", TypeSite.POINT_RELAIS);
+
+        Colis colis = new Colis("COL001", 5.5);
+
+        Troncon t1 = new Troncon(s1, s2, 250);
+        Troncon t2 = new Troncon(s2, s3, 240);
+
+        Expedition expedition = new Expedition(colis);
+
+        expedition.ajouterTroncon(t1);
+        expedition.ajouterTroncon(t2);
+
+        System.out.println("\n===== TARIFICATION =====");
+        System.out.println("Tarif 1 : " + expedition.estimerCout() + " DH");
+
+        t1.setTarificationStrategy(new TarifExpress());
+
+        System.out.println("Tarif 2 : " + expedition.estimerCout() + " DH");
     }
 }
