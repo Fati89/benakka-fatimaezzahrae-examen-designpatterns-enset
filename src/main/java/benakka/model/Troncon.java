@@ -1,9 +1,18 @@
 package benakka.model;
 
+import benakka.strategy.TarifStandard;
+import benakka.strategy.TarificationStrategy;
+
 public class Troncon {
     private Site siteDepart;
     private Site siteArrivee;
     private double distance;
+
+    public void setTarificationStrategy(TarificationStrategy tarificationStrategy) {
+        this.tarificationStrategy = tarificationStrategy;
+    }
+
+    private TarificationStrategy tarificationStrategy = new TarifStandard();
 
     public Troncon(Site siteDepart, Site siteArrivee, double distance) {
         if (distance <= 0) {
@@ -26,4 +35,6 @@ public class Troncon {
     public double getDistance() {
         return distance;
     }
+
+
 }
