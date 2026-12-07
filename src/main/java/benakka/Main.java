@@ -4,12 +4,15 @@ package benakka;
 import benakka.adapter.AncienCalculateur;
 import benakka.adapter.AncienCalculateurAdapter;
 import benakka.aspects.SecurityContext;
+import benakka.decorator.ManutentionSpeciale;
+import benakka.decorator.SuiviRenforce;
 import benakka.enums.TypeSite;
 import benakka.model.Colis;
 import benakka.model.Expedition;
 import benakka.model.Site;
 import benakka.model.Troncon;
 import benakka.strategy.TarifExpress;
+import benakka.strategy.TarifStandard;
 import benakka.strategy.TarificationStrategy;
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
@@ -46,10 +49,19 @@ public class Main {
 
         System.out.println("Tarif 2 : " + expedition.estimerCout() + " DH");
 
-
         AncienCalculateur ancien = new AncienCalculateur();
         TarificationStrategy adapter = new AncienCalculateurAdapter(ancien);
         t1.setTarificationStrategy(adapter);
         System.out.println("Tarif adapté 3 : " + expedition.estimerCout() + " DH");
+
+        t1.setTarificationStrategy(
+                new SuiviRenforce(
+                        new ManutentionSpeciale(
+                                new TarifStandard()
+                        )
+                )
+        );
+        System.out.println("Tarif decoré 4 : " + expedition.estimerCout() + " DH");
+
     }
 }

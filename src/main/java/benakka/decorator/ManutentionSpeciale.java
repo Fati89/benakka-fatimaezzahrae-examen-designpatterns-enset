@@ -1,13 +1,13 @@
 package benakka.decorator;
 
-public class ManutentionSpeciale extends OptionDecorator {
-    @Override
-    public double ajouterCout(double cout) {
-        return cout+7;
-    }
+import benakka.strategy.TarificationStrategy;
 
+public class ManutentionSpeciale extends OptionDecorator {
+    public ManutentionSpeciale(TarificationStrategy strategie) {
+        super(strategie);
+    }
     @Override
     public double calculeTarif(double p, double d) {
-        return 0;
+        return strategie.calculeTarif(p, d) + 7;
     }
 }
