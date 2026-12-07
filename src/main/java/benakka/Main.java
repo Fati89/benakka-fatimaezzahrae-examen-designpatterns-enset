@@ -1,12 +1,15 @@
 package benakka;
 
 
+import benakka.adapter.AncienCalculateur;
+import benakka.adapter.AncienCalculateurAdapter;
 import benakka.enums.TypeSite;
 import benakka.model.Colis;
 import benakka.model.Expedition;
 import benakka.model.Site;
 import benakka.model.Troncon;
 import benakka.strategy.TarifExpress;
+import benakka.strategy.TarificationStrategy;
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
 import org.springframework.context.annotation.ComponentScan;
@@ -35,5 +38,11 @@ public class Main {
         t1.setTarificationStrategy(new TarifExpress());
 
         System.out.println("Tarif 2 : " + expedition.estimerCout() + " DH");
+
+
+        AncienCalculateur ancien = new AncienCalculateur();
+        TarificationStrategy adapter = new AncienCalculateurAdapter(ancien);
+        t1.setTarificationStrategy(adapter);
+        System.out.println("Tarif adapté 3 : " + expedition.estimerCout() + " DH");
     }
 }
