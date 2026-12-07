@@ -24,44 +24,72 @@ public class Main {
 
         SecurityContext.authenticate("root","1234", new String[]{"ADMIN"});
 
-        ApplicationContext applicationContext=new AnnotationConfigApplicationContext(Main.class);
-        TarificationStrategy tarificationStrategy=applicationContext.getBean(TarificationStrategy.class);
-        tarificationStrategy.calculeTarif(5,5);
+        Colis colis = new Colis("C001", 5);
 
-        Site s1 = new Site("S1", "Dépôt Agadir", TypeSite.DEPOT);
-        Site s2 = new Site("S2", "Centre de tri Marrakech", TypeSite.CENTRE_TRI);
-        Site s3 = new Site("S3", "Point relais Casablanca", TypeSite.POINT_RELAIS);
-
-        Colis colis = new Colis("COL001", 5.5);
+        Site s1 = new Site("S1", "Agadir", TypeSite.DEPOT);
+        Site s2 = new Site("S2", "Marrakech", TypeSite.CENTRE_TRI);
 
         Troncon t1 = new Troncon(s1, s2, 250);
-        Troncon t2 = new Troncon(s2, s3, 240);
 
-        Expedition expedition = new Expedition(colis);
+        Expedition e = new Expedition(colis);
 
-        expedition.ajouterTroncon(t1);
-        expedition.ajouterTroncon(t2);
+        System.out.println(e.getEtat().getClass().getSimpleName());
 
-        System.out.println("\n===== TARIFICATION =====");
-        System.out.println("Tarif 1 : " + expedition.estimerCout() + " DH");
+        e.ajouterTroncon(t1);
 
-        t1.setTarificationStrategy(new TarifExpress());
+        e.expedier();
+        System.out.println(e.getEtat().getClass().getSimpleName());
 
-        System.out.println("Tarif 2 : " + expedition.estimerCout() + " DH");
 
-        AncienCalculateur ancien = new AncienCalculateur();
-        TarificationStrategy adapter = new AncienCalculateurAdapter(ancien);
-        t1.setTarificationStrategy(adapter);
-        System.out.println("Tarif adapté 3 : " + expedition.estimerCout() + " DH");
+        try {
+            e.ajouterTroncon(t1);
+        } catch (IllegalStateException ex) {
+            System.out.println(ex.getMessage());
+        }
 
-        t1.setTarificationStrategy(
-                new SuiviRenforce(
-                        new ManutentionSpeciale(
-                                new TarifStandard()
-                        )
-                )
-        );
-        System.out.println("Tarif decoré 4 : " + expedition.estimerCout() + " DH");
+        // Confirmer la livraison
+        e.confirmerLivraison();
+
+        System.out.println(e.getEtat().getClass().getSimpleName());
+
+//        ApplicationContext applicationContext=new AnnotationConfigApplicationContext(Main.class);
+//        TarificationStrategy tarificationStrategy=applicationContext.getBean(TarificationStrategy.class);
+//        tarificationStrategy.calculeTarif(5,5);
+//
+//        Site s1 = new Site("S1", "Dépôt Agadir", TypeSite.DEPOT);
+//        Site s2 = new Site("S2", "Centre de tri Marrakech", TypeSite.CENTRE_TRI);
+//        Site s3 = new Site("S3", "Point relais Casablanca", TypeSite.POINT_RELAIS);
+//
+//        Colis colis = new Colis("COL001", 5.5);
+//
+//        Troncon t1 = new Troncon(s1, s2, 250);
+//        Troncon t2 = new Troncon(s2, s3, 240);
+//
+//        Expedition expedition = new Expedition(colis);
+//
+//        expedition.ajouterTroncon(t1);
+//        expedition.ajouterTroncon(t2);
+//
+//        System.out.println("\n===== TARIFICATION =====");
+//        System.out.println("Tarif 1 : " + expedition.estimerCout() + " DH");
+//
+//        t1.setTarificationStrategy(new TarifExpress());
+//
+//        System.out.println("Tarif 2 : " + expedition.estimerCout() + " DH");
+//
+//        AncienCalculateur ancien = new AncienCalculateur();
+//        TarificationStrategy adapter = new AncienCalculateurAdapter(ancien);
+//        t1.setTarificationStrategy(adapter);
+//        System.out.println("Tarif adapté 3 : " + expedition.estimerCout() + " DH");
+//
+//        t1.setTarificationStrategy(
+//                new SuiviRenforce(
+//                        new ManutentionSpeciale(
+//                                new TarifStandard()
+//                        )
+//                )
+//        );
+//        System.out.println("Tarif decoré 4 : " + expedition.estimerCout() + " DH");
 
     }
 }

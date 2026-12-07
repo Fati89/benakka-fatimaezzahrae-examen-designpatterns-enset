@@ -23,14 +23,5 @@ public class Colis {
         return poids;
     }
 
-    @SecuredByAsppect(roles = {"AGENT"})
-    public void expider() {
-        System.out.println("Colie "+reference+" expidée");
-    }
-    @SecuredByAsppect(roles = {"AGENT"})
-    public void livrer() {
-        System.out.println("Colie "+reference+" livrée");
-    }
-
 
 }

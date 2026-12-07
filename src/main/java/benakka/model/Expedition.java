@@ -1,11 +1,16 @@
 package benakka.model;
 
+import benakka.aspects.SecuredByAsppect;
+import benakka.etat.EtatExpedition;
+import benakka.etat.Preparation;
+
 import java.util.ArrayList;
 import java.util.List;
 
 public class Expedition {
     private Colis colis;
     private List<Troncon> itineraire;
+    private EtatExpedition etat = new Preparation();
 
     public Expedition(Colis colis) {
         this.colis = colis;
@@ -31,8 +36,22 @@ public class Expedition {
         return cout;
     }
 
-    public Colis getColis() {
-        return colis;
+    @SecuredByAsppect(roles = {"AGENT"})
+    public void expedier() {
+        etat.expedier(this);
+    }
+
+    @SecuredByAsppect(roles = {"AGENT"})
+    public void confirmerLivraison() {
+        etat.confirmerLivraison(this);
+    }
+
+    public void setEtat(EtatExpedition etat) {
+        this.etat = etat;
+    }
+
+    public EtatExpedition getEtat() {
+        return etat;
     }
 
     public List<Troncon> getItineraire() {
